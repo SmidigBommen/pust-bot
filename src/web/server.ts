@@ -1,7 +1,10 @@
+import { readFileSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import type { ReportRepository } from "../storage/report-repository.js";
 import { archivePage, emptyPage, favicon, notFoundPage, reportPage } from "./pages.js";
 import { styles } from "./styles.js";
+
+const fjellglod = readFileSync(new URL("./fjellglod.webp", import.meta.url));
 
 export type ReportAccess = (request: IncomingMessage, response: ServerResponse) => boolean | Promise<boolean>;
 
@@ -35,6 +38,11 @@ export function startArchiveServer(options: WebOptions): Promise<Server> {
       if (path === "/health") { send(200, "application/json", '{"status":"ok"}'); return; }
       if (path === "/robots.txt") { send(200, "text/plain", "User-agent: *\nDisallow: /\n"); return; }
       if (path === "/assets/pust.css") { send(200, "text/css", styles); return; }
+      if (path === "/assets/fjellglod.webp") {
+        response.writeHead(200, { "Content-Type": "image/webp", "Cache-Control": "public, max-age=86400" });
+        response.end(request.method === "HEAD" ? undefined : fjellglod);
+        return;
+      }
       if (path === "/favicon.svg") { send(200, "image/svg+xml", favicon); return; }
 
       if (options.authorize && !await options.authorize(request, response)) {

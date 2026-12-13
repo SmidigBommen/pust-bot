@@ -10,7 +10,7 @@
     "dev": "tsx watch src/index.ts",
     "preview:archive": "tsx scripts/preview-archive.ts",
     "start": "node dist/index.js",
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && cp src/web/fjellglod.webp dist/web/",
     "backup": "node dist/backup-command.js",
     "test": "vitest run",
     "test:watch": "vitest",

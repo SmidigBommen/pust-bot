@@ -1,5 +1,6 @@
 import { activityLabels } from "../domain/activity.js";
 import { reportPath, type WeeklyReport } from "../domain/weekly-report.js";
+import { background, coral } from "./styles.js";
 
 const numbers = new Intl.NumberFormat("nb-NO", { maximumFractionDigits: 1 });
 const dates = new Intl.DateTimeFormat("nb-NO", { day: "numeric", month: "short", timeZone: "Europe/Oslo" });
@@ -34,14 +35,12 @@ function icon(name: keyof typeof paths): string {
   return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name]}</svg>`;
 }
 
-const landscape = `<svg class="landscape" viewBox="0 0 600 230" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d4b181" stop-opacity=".15"/><stop offset="1" stop-color="#101f1d" stop-opacity="0"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h600v230H0z"/><circle cx="425" cy="65" r="27" fill="#dfbd83" opacity=".8"/><path d="m0 210 95-96 55 43 100-119 92 92 55-45 118 115 85-45v75H0Z" fill="#384f43"/><path d="m204 93 46-55 46 46-30-11-14 18-13-19-18 23Z" fill="#91a28b" opacity=".5"/><path d="m0 230 128-89 110 72 130-80 129 63 103-62v96Z" fill="#263e31"/><path d="m0 230 138-39 131 28 123-36 120 28 88-24v43Z" fill="#183027"/><g fill="#11251e"><path d="m482 132-19 41h11l-20 34h21v23h14v-23h21l-20-34h11ZM531 150l-15 33h8l-15 26h16v21h11v-21h17l-16-26h9ZM565 103l-23 50h13l-25 43h27v34h17v-34h28l-26-43h13Z"/></g></svg>`;
-
 function layout(title: string, body: string, archive = false): string {
-  return `<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#101f1d"><meta name="description" content="Ukens bevegelse i Gnist. Felles fremgang, én uke av gangen."><title>${escape(title)} · Pust</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/pust.css"></head><body><a class="skip" href="#innhold">Hopp til innhold</a><div class="wrap"><header class="site-header"><a class="brand" href="/" aria-label="Pust, siste rapport"><svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="m4 30 12-21 8 14 5-8 8 15H4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 17 4 3 4-3" stroke="currentColor" stroke-width="2"/></svg><span class="brand-name">pust</span><span class="brand-by">AV GNIST</span></a><nav class="site-nav" aria-label="Hovedmeny"><a href="/"${archive ? "" : ' aria-current="page"'}>Siste rapport</a><a class="nav-label" href="/arkiv"${archive ? ' aria-current="page"' : ""}>${icon("archive")}Ukearkiv</a></nav></header><main id="innhold">${body}</main><footer class="page-footer"><p><span class="footer-brand">Pust av Gnist</span><br>All bevegelse teller. Sammen, i vårt eget tempo.</p><p>Et felles tilbakeblikk, hver søndag kl. 22:00.<br>Offentlig arkiv med gruppetall. Ingen individuelle resultater.</p></footer></div></body></html>`;
+  return `<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="${background}"><meta name="description" content="Ukens bevegelse i Gnist. Felles fremgang, én uke av gangen."><title>${escape(title)} · Pust</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/pust.css"></head><body><a class="skip" href="#innhold">Hopp til innhold</a><div class="wrap"><header class="site-header"><a class="brand" href="/" aria-label="Pust, siste rapport"><svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="m4 30 12-21 8 14 5-8 8 15H4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m12 17 4 3 4-3" stroke="currentColor" stroke-width="2"/></svg><span class="brand-name">pust</span><span class="brand-by">AV GNIST</span></a><nav class="site-nav" aria-label="Hovedmeny"><a href="/"${archive ? "" : ' aria-current="page"'}>Siste rapport</a><a class="nav-label" href="/arkiv"${archive ? ' aria-current="page"' : ""}>${icon("archive")}Ukearkiv</a></nav></header><main id="innhold">${body}</main><footer class="page-footer"><p><span class="footer-brand">Pust av Gnist</span><br>All bevegelse teller. Sammen, i vårt eget tempo.</p><p>Et felles tilbakeblikk, hver søndag kl. 22:00.<br>Offentlig arkiv med gruppetall. Ingen individuelle resultater.</p></footer></div></body></html>`;
 }
 
 function intro(title = "Ukens Pust", subtitle = "Små turer. Lange økter. Alt vi får til sammen."): string {
-  return `<section class="intro"><p class="eyebrow">Gnist i bevegelse</p><h1>${title}</h1><p>${subtitle}</p>${landscape}</section>`;
+  return `<section class="intro"><p class="eyebrow">Gnist i bevegelse</p><h1>${title}</h1><p>${subtitle}</p></section>`;
 }
 
 function goal(value: number, target: number, label: string): string {
@@ -115,4 +114,4 @@ export function notFoundPage(): string {
   return layout("Rapporten finnes ikke", `${intro()}<section class="empty-state"><h2>Denne rapporten finnes ikke</h2><p>Uken er ikke publisert, eller lenken er feil.</p><a class="error-link" href="/arkiv">Gå til ukearkivet</a></section>`);
 }
 
-export const favicon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#101f1d"/><path d="m5 29 11-19 8 13 5-8 7 14H5Z" fill="none" stroke="#b8d9a0" stroke-width="2" stroke-linejoin="round"/></svg>';
+export const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="${background}"/><path d="m5 29 11-19 8 13 5-8 7 14H5Z" fill="none" stroke="${coral}" stroke-width="2" stroke-linejoin="round"/></svg>`;

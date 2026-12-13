@@ -48,7 +48,12 @@ describe("public report website", () => {
     expect(html).not.toContain("<script");
     expect(await (await fetch(`${base}/uker/2026-10-19`)).text()).toBe(html);
     expect(await (await fetch(`${base}/arkiv`)).text()).toContain("Ukearkivet");
-    expect((await fetch(`${base}/assets/pust.css`)).headers.get("content-type")).toContain("text/css");
+    const css = await fetch(`${base}/assets/pust.css`);
+    expect(css.headers.get("content-type")).toContain("text/css");
+    expect(await css.text()).toContain("/assets/fjellglod.webp");
+    const panorama = await fetch(`${base}/assets/fjellglod.webp`);
+    expect(panorama.headers.get("content-type")).toBe("image/webp");
+    expect(Buffer.from(await panorama.arrayBuffer()).toString("ascii", 8, 12)).toBe("WEBP");
     expect(await (await fetch(`${base}/robots.txt`)).text()).toContain("Disallow: /");
     expect(await (await fetch(`${base}/health`)).json()).toEqual({ status: "ok" });
     expect(await (await fetch(base, { method: "HEAD" })).text()).toBe("");
